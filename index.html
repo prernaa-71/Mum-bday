@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Mom! — A Little Storybook</title>
+    <meta
+      name="description"
+      content="A warm, whimsical birthday storybook crafted with love for Mom."
+    />
+
+    <!-- Soft storybook typography with graceful system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle ambient paper texture & floating pastel sparkles -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div id="floating-petals" class="floating-petals"></div>
+    </div>
+
+    <!-- Full-viewport confetti canvas for joyful bursts -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Soft transition veil when countdown reaches zero -->
+    <div id="transition-veil" class="transition-veil" aria-hidden="true">
+      <div class="transition-veil-card">
+        <span class="sparkle-burst-icon">✦</span>
+        <p id="transition-veil-text">Happy Birthday, Mom!</p>
+      </div>
+    </div>
+
+    <!-- Hidden audio element for background playlist -->
+    <audio id="bg-audio" preload="auto"></audio>
+
+    <!-- Persistent visible music controls (shown across countdown & celebration) -->
+    <aside
+      id="music-player"
+      class="music-player"
+      aria-label="Background music controls"
+    >
+      <div class="music-player-main">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          class="music-icon-btn music-play-btn"
+          aria-label="Play background music"
+          aria-pressed="false"
+        >
+          <span class="music-disc" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon-play" width="18" height="18" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5L8 5.5z" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="icon-pause" width="18" height="18" fill="currentColor">
+              <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="music-meta">
+          <div class="music-track-row">
+            <span id="music-track-title" class="music-track-title">Music</span>
+            <span class="music-eq" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+          <span id="music-status-text" class="music-status-text">Ready to play</span>
+        </div>
+
+        <button
+          id="music-next-btn"
+          type="button"
+          class="music-icon-btn music-skip-btn"
+          aria-label="Next track"
+          title="Next track"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M6 6l8.5 6L6 18V6zm10 0h2v12h-2V6z" />
+          </svg>
+        </button>
+
+        <div class="music-volume-wrap">
+          <button
+            id="music-mute-btn"
+            type="button"
+            class="music-icon-btn music-mute-btn"
+            aria-label="Mute background music"
+            aria-pressed="false"
+            title="Mute or unmute"
+          >
+            <svg viewBox="0 0 24 24" class="icon-vol-on" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg viewBox="0 0 24 24" class="icon-vol-off" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <label class="sr-only" for="music-volume">Music volume</label>
+          <input
+            id="music-volume"
+            class="music-volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.45"
+            aria-label="Music volume"
+          />
+        </div>
+      </div>
+
+      <!-- Friendly prompt shown when browser blocks autoplay -->
+      <button
+        id="tap-to-play-banner"
+        type="button"
+        class="tap-to-play-banner"
+        hidden
+      >
+        <span aria-hidden="true">🎵</span>
+        <span id="tap-to-play-label">Tap to play music</span>
+      </button>
+    </aside>
+
+    <!-- ===============================================================
+         VIEW 1: BEFORE BIRTHDAY — COUNTDOWN LANDING PAGE
+         =============================================================== -->
+    <main id="countdown-view" class="view countdown-view" hidden>
+      <div class="storybook-frame countdown-card">
+        <div class="corner-flourish corner-tl" aria-hidden="true"></div>
+        <div class="corner-flourish corner-tr" aria-hidden="true"></div>
+        <div class="corner-flourish corner-bl" aria-hidden="true"></div>
+        <div class="corner-flourish corner-br" aria-hidden="true"></div>
+
+        <!-- Whimsical top bow / crescent emblem -->
+        <div class="storybook-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 48" width="112" height="44" fill="none">
+            <path d="M12 24 C28 10, 42 18, 56 24" stroke="#d9899c" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
+            <path d="M108 24 C92 10, 78 18, 64 24" stroke="#d9899c" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
+            <path d="M60 12 L63 20 L71 23 L63 26 L60 34 L57 26 L49 23 L57 20 Z" fill="#f3c677" stroke="#c88d3a" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="34" cy="18" r="2.2" fill="#e99fb2"/>
+            <circle cx="86" cy="18" r="2.2" fill="#9bc2a7"/>
+            <circle cx="20" cy="28" r="1.8" fill="#f3c677"/>
+            <circle cx="100" cy="28" r="1.8" fill="#f3c677"/>
+          </svg>
+        </div>
+
+        <p id="countdown-eyebrow" class="eyebrow">A little storybook made just for you</p>
+        <h1 id="countdown-heading" class="countdown-heading">
+          Counting down to your special day
+        </h1>
+        <p id="countdown-subtitle" class="countdown-subtitle">
+          Every second brings us closer to celebrating the warmest, kindest heart in our lives.
+        </p>
+
+        <!-- Target date badge -->
+        <div class="target-date-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="target-date-display">Loading date…</span>
+        </div>
+
+        <!-- Live Countdown Tiles -->
+        <section
+          class="countdown-grid"
+          aria-label="Time remaining until Mom's birthday"
+          aria-live="off"
+        >
+          <div class="time-tile">
+            <span id="cd-days" class="time-value">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-tile">
+            <span id="cd-hours" class="time-value">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-tile">
+            <span id="cd-minutes" class="time-value">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-tile time-tile-seconds">
+            <span id="cd-seconds" class="time-value">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </section>
+
+        <!-- Screen-reader friendly announcement for milestone updates -->
+        <p id="countdown-sr-live" class="sr-only" aria-live="polite"></p>
+
+        <!-- Friendly autoplay fallback CTA right inside the welcome page -->
+        <button
+          id="countdown-music-cta"
+          type="button"
+          class="soft-pill-btn countdown-music-cta"
+          hidden
+        >
+          <span aria-hidden="true">♪</span>
+          <span id="countdown-music-cta-label">Tap to play music</span>
+        </button>
+
+        <!-- Gentle visual cue that something special unlocks at zero -->
+        <div class="unlock-cue">
+          <span class="unlock-envelope" aria-hidden="true">
+            <svg viewBox="0 0 36 28" width="32" height="24" fill="none">
+              <rect x="2" y="4" width="32" height="21" rx="4" fill="#fff4e6" stroke="#d9899c" stroke-width="1.8"/>
+              <path d="M3 6 L18 17 L33 6" stroke="#d9899c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="15.5" r="4.2" fill="#e58ca3"/>
+              <path d="M18 13.7 C17.3 12.9, 16 13.3, 16 14.3 C16 15.6, 18 17.1, 18 17.1 C18 17.1, 20 15.6, 20 14.3 C20 13.3, 18.7 12.9, 18 13.7 Z" fill="#fff8f0"/>
+            </svg>
+          </span>
+          <p id="countdown-unlock-hint" class="unlock-hint">
+            Something magical unlocks here the moment the timer reaches zero.
+          </p>
+          <div class="unlock-sparkles" aria-hidden="true">
+            <span>✦</span><span>·</span><span>♥</span><span>·</span><span>✦</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===============================================================
+         VIEW 2: BIRTHDAY CELEBRATION STORYBOOK
+         =============================================================== -->
+    <main id="celebration-view" class="view celebration-view" hidden>
+      <!-- Hero Section -->
+      <header class="hero-section">
+        <div class="bunting" aria-hidden="true">
+          <svg viewBox="0 0 600 64" preserveAspectRatio="xMidYMin slice" fill="none">
+            <path d="M0 10 Q150 48 300 18 T600 14" stroke="#d8b5a0" stroke-width="2" />
+            <polygon points="48,21 76,27 56,50" fill="#f7c6d0"/>
+            <polygon points="104,28 132,29 116,55" fill="#fde4b0"/>
+            <polygon points="162,28 190,26 177,53" fill="#c9dec8"/>
+            <polygon points="222,24 250,21 239,49" fill="#d8ccf2"/>
+            <polygon points="282,19 310,16 298,44" fill="#f7c6d0"/>
+            <polygon points="344,16 372,18 357,45" fill="#fde4b0"/>
+            <polygon points="406,20 434,21 419,48" fill="#c9dec8"/>
+            <polygon points="468,21 496,20 481,47" fill="#d8ccf2"/>
+            <polygon points="528,18 556,16 542,43" fill="#f7c6d0"/>
+          </svg>
+        </div>
+
+        <div class="hero-inner reveal-on-scroll is-visible">
+          <p id="celebration-eyebrow" class="eyebrow">It's finally here</p>
+          <h1 id="celebration-heading" class="hero-heading">Happy Birthday, Mom!</h1>
+          <div class="hero-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#df8299">
+              <path d="M12 21s-7.2-4.6-9.4-8.8C.9 8.7 2.8 5 6.5 5c2.2 0 3.7 1.2 4.5 2.4h2C13.8 6.2 15.3 5 17.5 5c3.7 0 5.6 3.7 3.9 7.2C19.2 16.4 12 21 12 21z"/>
+            </svg>
+            <span></span>
+          </div>
+          <p id="celebration-intro" class="hero-intro"></p>
+
+          <button id="more-confetti-btn" type="button" class="soft-pill-btn confetti-btn">
+            <span aria-hidden="true">✨</span>
+            <span id="confetti-btn-label">Sprinkle more sparkles</span>
+          </button>
+        </div>
+
+        <!-- Three Prominent Scrapbook Photo Frames -->
+        <section
+          id="photo-gallery"
+          class="photo-gallery"
+          aria-label="Cherished photos with Mom"
+        >
+          <!-- Populated cleanly from config.js -->
+        </section>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll down for your surprises</span>
+          <span class="scroll-arrow">↓</span>
+        </div>
+      </header>
+
+      <!-- Three Interactive Choices -->
+      <section
+        id="choices-section"
+        class="choices-section"
+        aria-labelledby="choices-heading"
+      >
+        <div class="section-header reveal-on-scroll">
+          <p id="choices-eyebrow" class="eyebrow">Three little surprises</p>
+          <h2 id="choices-heading" class="section-heading">Pick one to open</h2>
+          <p id="choices-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="choices-grid">
+          <!-- Choice 1: Gift -->
+          <button
+            id="choice-gift-btn"
+            type="button"
+            class="choice-card choice-gift reveal-on-scroll"
+            aria-haspopup="dialog"
+            aria-controls="gift-modal"
+          >
+            <span class="choice-number" aria-hidden="true">01</span>
+            <div class="choice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 140 130" width="128" height="118" fill="none">
+                <!-- soft shadow -->
+                <ellipse cx="70" cy="116" rx="44" ry="8" fill="#ebd6d9" opacity="0.7"/>
+                <!-- box body -->
+                <rect x="26" y="54" width="88" height="60" rx="9" fill="#f9d5de" stroke="#c96f85" stroke-width="2.5"/>
+                <!-- vertical ribbon -->
+                <rect x="61" y="54" width="18" height="60" fill="#fde4b0" stroke="#c99546" stroke-width="2"/>
+                <!-- box lid -->
+                <g class="gift-lid">
+                  <rect x="20" y="39" width="100" height="20" rx="7" fill="#fce4ea" stroke="#c96f85" stroke-width="2.5"/>
+                  <rect x="61" y="39" width="18" height="20" fill="#fde4b0" stroke="#c99546" stroke-width="2"/>
+                  <!-- bow loops -->
+                  <path d="M70 39 C54 14, 30 22, 42 36 C46 41, 60 39, 70 39 Z" fill="#f3c677" stroke="#c99546" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M70 39 C86 14, 110 22, 98 36 C94 41, 80 39, 70 39 Z" fill="#f3c677" stroke="#c99546" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="70" cy="39" r="6" fill="#df8299" stroke="#b95c74" stroke-width="2"/>
+                </g>
+                <!-- sparkles -->
+                <path d="M18 32 L20 26 L22 32 L28 34 L22 36 L20 42 L18 36 L12 34 Z" fill="#f3c677"/>
+                <circle cx="118" cy="28" r="3" fill="#df8299"/>
+              </svg>
+            </div>
+            <span id="choice-gift-title" class="choice-title">Gift</span>
+            <span id="choice-gift-hint" class="choice-hint">A video made with love</span>
+            <span class="choice-action-pill">Open gift →</span>
+          </button>
+
+          <!-- Choice 2: Message -->
+          <button
+            id="choice-message-btn"
+            type="button"
+            class="choice-card choice-message reveal-on-scroll"
+            aria-haspopup="dialog"
+            aria-controls="message-modal"
+          >
+            <span class="choice-number" aria-hidden="true">02</span>
+            <div class="choice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 140 130" width="128" height="118" fill="none">
+                <ellipse cx="70" cy="114" rx="46" ry="8" fill="#e6dccf" opacity="0.75"/>
+                <!-- letter peeking out -->
+                <g class="envelope-letter">
+                  <rect x="30" y="24" width="80" height="58" rx="6" fill="#fffdf8" stroke="#c99546" stroke-width="2"/>
+                  <line x1="42" y1="38" x2="82" y2="38" stroke="#e4b7c2" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="42" y1="48" x2="96" y2="48" stroke="#e8dfd3" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="42" y1="58" x2="88" y2="58" stroke="#e8dfd3" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+                <!-- envelope body -->
+                <rect x="20" y="50" width="100" height="62" rx="9" fill="#fdf1e2" stroke="#b98a6f" stroke-width="2.5"/>
+                <path d="M22 108 L63 77 C67 74, 73 74, 77 77 L118 108" fill="#fae5cd" stroke="#b98a6f" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M22 53 L64 84 C68 87, 72 87, 76 84 L118 53" stroke="#b98a6f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- wax seal -->
+                <circle cx="70" cy="83" r="11" fill="#df8299" stroke="#b95c74" stroke-width="2"/>
+                <path d="M70 79 C68.3 77, 65 78, 65 80.7 C65 84, 70 87.3, 70 87.3 C70 87.3, 75 84, 75 80.7 C75 78, 71.7 77, 70 79 Z" fill="#fff8f0"/>
+                <!-- little sparkle -->
+                <path d="M116 32 L117.5 27 L119 32 L124 33.5 L119 35 L117.5 40 L116 35 L111 33.5 Z" fill="#df8299"/>
+              </svg>
+            </div>
+            <span id="choice-message-title" class="choice-title">Message</span>
+            <span id="choice-message-hint" class="choice-hint">A letter written on soft paper</span>
+            <span class="choice-action-pill">Read note →</span>
+          </button>
+
+          <!-- Choice 3: Flowers -->
+          <button
+            id="choice-flowers-btn"
+            type="button"
+            class="choice-card choice-flowers reveal-on-scroll"
+            aria-haspopup="dialog"
+            aria-controls="flowers-modal"
+          >
+            <span class="choice-number" aria-hidden="true">03</span>
+            <div class="choice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 140 130" width="128" height="118" fill="none">
+                <ellipse cx="70" cy="116" rx="40" ry="7.5" fill="#d9e5d7" opacity="0.8"/>
+                <!-- stems -->
+                <path d="M70 102 C68 82, 58 68, 48 52" stroke="#6f9c74" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M70 102 C71 80, 72 64, 72 42" stroke="#6f9c74" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M70 102 C73 84, 84 70, 94 54" stroke="#6f9c74" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- leaves -->
+                <path d="M56 80 C42 78, 38 66, 52 66 C56 66, 58 72, 56 80 Z" fill="#b7d5b6" stroke="#6f9c74" stroke-width="2"/>
+                <path d="M84 82 C98 80, 102 68, 88 68 C84 68, 82 74, 84 82 Z" fill="#b7d5b6" stroke="#6f9c74" stroke-width="2"/>
+                <!-- wrapper paper -->
+                <path d="M46 74 L70 112 L94 74 C82 78, 58 78, 46 74 Z" fill="#fff0dc" stroke="#c99e77" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M59 94 C66 90, 74 90, 81 94" stroke="#df8299" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- flowers -->
+                <g class="flower-bloom">
+                  <!-- left pink daisy -->
+                  <circle cx="46" cy="48" r="10" fill="#f7c6d0" stroke="#cf7c90" stroke-width="1.8"/>
+                  <circle cx="38" cy="42" r="7" fill="#fbdbe2" stroke="#cf7c90" stroke-width="1.6"/>
+                  <circle cx="53" cy="40" r="7" fill="#fbdbe2" stroke="#cf7c90" stroke-width="1.6"/>
+                  <circle cx="46" cy="48" r="5" fill="#f6d27a"/>
+                  <!-- center tulip/peony -->
+                  <circle cx="72" cy="36" r="11" fill="#e5d5f7" stroke="#997ec2" stroke-width="1.8"/>
+                  <circle cx="63" cy="31" r="7.5" fill="#efe6fb" stroke="#997ec2" stroke-width="1.6"/>
+                  <circle cx="81" cy="31" r="7.5" fill="#efe6fb" stroke="#997ec2" stroke-width="1.6"/>
+                  <circle cx="72" cy="37" r="5.2" fill="#f6d27a"/>
+                  <!-- right buttercream flower -->
+                  <circle cx="95" cy="50" r="9.5" fill="#fde4b0" stroke="#c99546" stroke-width="1.8"/>
+                  <circle cx="89" cy="42" r="6.8" fill="#fff0ce" stroke="#c99546" stroke-width="1.6"/>
+                  <circle cx="102" cy="44" r="6.8" fill="#fff0ce" stroke="#c99546" stroke-width="1.6"/>
+                  <circle cx="95" cy="50" r="4.8" fill="#e58ca3"/>
+                </g>
+              </svg>
+            </div>
+            <span id="choice-flowers-title" class="choice-title">Flowers</span>
+            <span id="choice-flowers-hint" class="choice-hint">A tiny bouquet that never wilts</span>
+            <span class="choice-action-pill">See bouquet →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Birthday Cake Finale -->
+      <section
+        id="cake-section"
+        class="cake-section"
+        aria-labelledby="cake-heading"
+      >
+        <div class="storybook-frame cake-stage reveal-on-scroll">
+          <div class="corner-flourish corner-tl" aria-hidden="true"></div>
+          <div class="corner-flourish corner-tr" aria-hidden="true"></div>
+          <div class="corner-flourish corner-bl" aria-hidden="true"></div>
+          <div class="corner-flourish corner-br" aria-hidden="true"></div>
+
+          <p id="cake-eyebrow" class="eyebrow">One last wish</p>
+          <h2 id="cake-heading" class="section-heading">Make a wish, Mom</h2>
+
+          <!-- Interactive Cake Button -->
+          <button
+            id="cake-btn"
+            type="button"
+            class="cake-button"
+            aria-label="Tap the cake to cut it!"
+            aria-expanded="false"
+            aria-controls="cake-message-reveal"
+          >
+            <div id="cake-wrapper" class="cake-wrapper">
+              <!-- Sparkle slice beam on cut -->
+              <div class="cake-slice-line" aria-hidden="true"></div>
+
+              <!-- Cute puff of hearts/sparkles when cut -->
+              <div class="cake-burst-icons" aria-hidden="true">
+                <span>♥</span><span>✦</span><span>✿</span><span>✦</span><span>♥</span>
+              </div>
+
+              <!-- Left Half of the Cake -->
+              <svg
+                class="cake-half cake-half-left"
+                viewBox="0 0 150 215"
+                aria-hidden="true"
+              >
+                <defs>
+                  <clipPath id="cake-left-clip">
+                    <rect x="0" y="0" width="150" height="215" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#cake-left-clip)">
+                  <!-- Cake stand (seamless symmetrical half) -->
+                  <path d="M26 184 H150 V213 H102 V208 C118 205, 130 201, 132 192 H26 Z" fill="#f3efe9" stroke="#bfa99f" stroke-width="2" stroke-linejoin="round" />
+                  <ellipse cx="150" cy="184" rx="124" ry="11" fill="#fffaf3" stroke="#bfa99f" stroke-width="2" />
+
+                  <!-- Bottom sponge layer (extended past clip for flush seam) -->
+                  <rect x="40" y="132" width="122" height="50" rx="8" fill="#f7c6d0" stroke="#bf6f84" stroke-width="2.2" />
+                  <!-- Frosting drips on bottom layer -->
+                  <path d="M38 134 Q49 152 62 138 Q75 156 88 139 Q103 158 118 138 Q134 154 152 139 V130 H38 Z" fill="#fff7ee" stroke="#d5b9a8" stroke-width="1.8" stroke-linejoin="round" />
+
+                  <!-- Top cake layer (extended past clip for flush seam) -->
+                  <rect x="64" y="88" width="98" height="44" rx="8" fill="#fde5b8" stroke="#c7954a" stroke-width="2.2" />
+                  <!-- Frosting drips on top layer -->
+                  <path d="M62 90 Q75 108 88 94 Q102 110 116 95 Q134 109 152 95 V86 H62 Z" fill="#fffaf5" stroke="#d5b9a8" stroke-width="1.8" stroke-linejoin="round" />
+
+                  <!-- Inner cross-section revealed only when split -->
+                  <g class="cake-cross-section">
+                    <rect x="141" y="133" width="9" height="48" fill="#fff3e3" />
+                    <rect x="141" y="151" width="9" height="6" fill="#e5839c" />
+                    <rect x="141" y="167" width="9" height="5" fill="#fffaf5" />
+                    <rect x="141" y="89" width="9" height="42" fill="#fff6e7" />
+                    <rect x="141" y="108" width="9" height="5" fill="#df8299" />
+                  </g>
+
+                  <!-- Sprinkles -->
+                  <rect x="58" y="160" width="8" height="3.2" rx="1.6" fill="#fde4b0" transform="rotate(-18 58 160)" />
+                  <rect x="86" y="168" width="8" height="3.2" rx="1.6" fill="#9bc2a7" transform="rotate(20 86 168)" />
+                  <rect x="112" y="159" width="8" height="3.2" rx="1.6" fill="#d8ccf2" transform="rotate(-12 112 159)" />
+                  <rect x="82" y="119" width="7" height="3" rx="1.5" fill="#df8299" transform="rotate(15 82 119)" />
+                  <rect x="112" y="117" width="7" height="3" rx="1.5" fill="#9bc2a7" transform="rotate(-20 112 117)" />
+
+                  <!-- Strawberry -->
+                  <path d="M90 86 C83 78, 86 67, 94 72 C102 67, 105 78, 98 86 Z" fill="#df6e85" stroke="#a64359" stroke-width="1.6" />
+                  <path d="M91 71 L94 67 L97 71" stroke="#5d8c61" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Left Candle -->
+                  <rect x="112" y="48" width="12" height="39" rx="4" fill="#fff4e0" stroke="#c99e77" stroke-width="1.8" />
+                  <path d="M113 58 L123 54 M113 68 L123 64 M113 78 L123 74" stroke="#df8299" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Flame -->
+                  <g class="candle-flame flame-1">
+                    <path d="M118 23 C111 33, 111 43, 118 44 C125 43, 125 33, 118 23 Z" fill="#f9bd56" />
+                    <path d="M118 30 C115 35, 115 41, 118 42 C121 41, 121 35, 118 30 Z" fill="#fff4b8" />
+                  </g>
+                  <!-- Smoke curl after cutting -->
+                  <path class="candle-smoke" d="M118 42 C113 34, 122 28, 116 18" stroke="#c7b8be" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+                  <!-- Center Candle Left Half -->
+                  <rect x="144" y="42" width="8" height="45" rx="3" fill="#f9d5de" stroke="#bf6f84" stroke-width="1.6" />
+                  <g class="candle-flame flame-center">
+                    <path d="M150 16 C143 26, 143 37, 150 38 Z" fill="#f9bd56" />
+                    <path d="M150 23 C147 29, 147 35, 150 36 Z" fill="#fff4b8" />
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Right Half of the Cake -->
+              <svg
+                class="cake-half cake-half-right"
+                viewBox="150 0 150 215"
+                aria-hidden="true"
+              >
+                <defs>
+                  <clipPath id="cake-right-clip">
+                    <rect x="150" y="0" width="150" height="215" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#cake-right-clip)">
+                  <!-- Cake stand (seamless symmetrical half) -->
+                  <path d="M150 184 H274 V192 H168 C170 201, 182 205, 198 208 V213 H150 Z" fill="#f3efe9" stroke="#bfa99f" stroke-width="2" stroke-linejoin="round" />
+                  <ellipse cx="150" cy="184" rx="124" ry="11" fill="#fffaf3" stroke="#bfa99f" stroke-width="2" />
+
+                  <!-- Bottom sponge layer (extended past clip for flush seam) -->
+                  <rect x="138" y="132" width="122" height="50" rx="8" fill="#f7c6d0" stroke="#bf6f84" stroke-width="2.2" />
+                  <!-- Frosting drips on bottom layer -->
+                  <path d="M148 139 Q166 155 182 139 Q198 158 214 138 Q230 154 244 139 Q254 150 262 134 V130 H148 Z" fill="#fff7ee" stroke="#d5b9a8" stroke-width="1.8" stroke-linejoin="round" />
+
+                  <!-- Top cake layer (extended past clip for flush seam) -->
+                  <rect x="138" y="88" width="98" height="44" rx="8" fill="#fde5b8" stroke="#c7954a" stroke-width="2.2" />
+                  <!-- Frosting drips on top layer -->
+                  <path d="M148 95 Q166 110 182 95 Q198 108 214 94 Q226 106 238 90 V86 H148 Z" fill="#fffaf5" stroke="#d5b9a8" stroke-width="1.8" stroke-linejoin="round" />
+
+                  <!-- Inner cross-section revealed only when split -->
+                  <g class="cake-cross-section">
+                    <rect x="150" y="133" width="9" height="48" fill="#fff3e3" />
+                    <rect x="150" y="151" width="9" height="6" fill="#e5839c" />
+                    <rect x="150" y="167" width="9" height="5" fill="#fffaf5" />
+                    <rect x="150" y="89" width="9" height="42" fill="#fff6e7" />
+                    <rect x="150" y="108" width="9" height="5" fill="#df8299" />
+                  </g>
+
+                  <!-- Sprinkles -->
+                  <rect x="176" y="160" width="8" height="3.2" rx="1.6" fill="#9bc2a7" transform="rotate(14 176 160)" />
+                  <rect x="206" y="168" width="8" height="3.2" rx="1.6" fill="#fde4b0" transform="rotate(-18 206 168)" />
+                  <rect x="234" y="159" width="8" height="3.2" rx="1.6" fill="#d8ccf2" transform="rotate(20 234 159)" />
+                  <rect x="180" y="118" width="7" height="3" rx="1.5" fill="#d8ccf2" transform="rotate(-16 180 118)" />
+                  <rect x="210" y="116" width="7" height="3" rx="1.5" fill="#df8299" transform="rotate(18 210 116)" />
+
+                  <!-- Strawberry -->
+                  <path d="M202 86 C195 78, 198 67, 206 72 C214 67, 217 78, 210 86 Z" fill="#df6e85" stroke="#a64359" stroke-width="1.6" />
+                  <path d="M203 71 L206 67 L209 71" stroke="#5d8c61" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Right Candle -->
+                  <rect x="176" y="48" width="12" height="39" rx="4" fill="#e6f0e5" stroke="#6f9c74" stroke-width="1.8" />
+                  <path d="M177 58 L187 54 M177 68 L187 64 M177 78 L187 74" stroke="#f3c677" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Flame -->
+                  <g class="candle-flame flame-2">
+                    <path d="M182 23 C175 33, 175 43, 182 44 C189 43, 189 33, 182 23 Z" fill="#f9bd56" />
+                    <path d="M182 30 C179 35, 179 41, 182 42 C185 41, 185 35, 182 30 Z" fill="#fff4b8" />
+                  </g>
+                  <!-- Smoke curl after cutting -->
+                  <path class="candle-smoke" d="M182 42 C187 34, 178 28, 184 18" stroke="#c7b8be" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+                  <!-- Center Candle Right Half -->
+                  <rect x="148" y="42" width="8" height="45" rx="3" fill="#f9d5de" stroke="#bf6f84" stroke-width="1.6" />
+                  <g class="candle-flame flame-center">
+                    <path d="M150 16 C157 26, 157 37, 150 38 Z" fill="#f9bd56" />
+                    <path d="M150 23 C153 29, 153 35, 150 36 Z" fill="#fff4b8" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </button>
+
+          <p id="cake-prompt" class="cake-prompt">Tap the cake to cut it!</p>
+
+          <!-- Heartfelt Finale Message Revealed After Cutting -->
+          <div
+            id="cake-message-reveal"
+            class="cake-message-reveal"
+            role="region"
+            aria-live="polite"
+            hidden
+          >
+            <div class="cake-ribbon-card">
+              <div class="ribbon-stars" aria-hidden="true">✦ ♥ ✦</div>
+              <h3 id="cake-reveal-title" class="cake-reveal-title">Make the sweetest wish!</h3>
+              <p id="cake-reveal-message" class="cake-reveal-message"></p>
+              <p id="cake-reveal-signature" class="cake-reveal-signature"></p>
+              <button
+                id="cake-reset-btn"
+                type="button"
+                class="soft-link-btn cake-reset-btn"
+              >
+                Put the cake back together
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p id="footer-love-note">Made with endless love for Mom ♥</p>
+      </footer>
+    </main>
+
+    <!-- ===============================================================
+         MODALS FOR INTERACTIVE CHOICES & PHOTO LIGHTBOX
+         =============================================================== -->
+
+    <!-- Modal 1: Gift (Video Player — never autoplays) -->
+    <div
+      id="gift-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gift-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-gift">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="gift-modal"
+          aria-label="Close gift video"
+        >
+          ×
+        </button>
+        <p class="eyebrow">Gift 01</p>
+        <h3 id="gift-modal-title" class="modal-title">A Little Video Gift for You</h3>
+        <p id="gift-modal-subtitle" class="modal-subtitle"></p>
+
+        <div class="video-stage">
+          <video
+            id="gift-video"
+            class="gift-video"
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <!-- Graceful fallback shown if video file is missing -->
+          <div id="video-fallback" class="video-fallback" hidden>
+            <span class="video-fallback-icon" aria-hidden="true">🎁</span>
+            <h4 id="video-missing-title">Your birthday video goes right here</h4>
+            <p id="video-missing-hint"></p>
+          </div>
+        </div>
+
+        <div id="video-controls" class="video-controls">
+          <button
+            id="video-play-pause-btn"
+            type="button"
+            class="primary-pastel-btn"
+          >
+            Play video
+          </button>
+          <button
+            id="video-replay-btn"
+            type="button"
+            class="soft-pill-btn"
+          >
+            ↺ Replay
+          </button>
+          <span id="video-time-label" class="video-time-label">0:00 / 0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Message (Cute Stationery Sheet with Typing Animation) -->
+    <div
+      id="message-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="message-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-paper">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="message-modal"
+          aria-label="Close birthday card"
+        >
+          ×
+        </button>
+
+        <div class="paper-sheet">
+          <div class="paper-tape" aria-hidden="true"></div>
+          <p class="eyebrow paper-eyebrow">A Birthday Card for You</p>
+          <h3 id="message-modal-title" class="paper-salutation">Dearest Mom,</h3>
+
+          <div
+            id="typed-message-body"
+            class="paper-body"
+            aria-live="off"
+          ></div>
+          <!-- Accessible complete message for screen readers -->
+          <div id="sr-full-message" class="sr-only"></div>
+
+          <div id="paper-closing-block" class="paper-closing-block" hidden>
+            <p id="paper-closing-line" class="paper-closing-line"></p>
+            <p id="paper-signature" class="paper-signature"></p>
+          </div>
+        </div>
+
+        <div class="paper-actions">
+          <button
+            id="message-skip-btn"
+            type="button"
+            class="soft-pill-btn"
+          >
+            Show full message
+          </button>
+          <button
+            id="message-replay-btn"
+            type="button"
+            class="soft-link-btn"
+          >
+            ↺ Replay typing
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Flowers (Sticker Reveal) -->
+    <div
+      id="flowers-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="flowers-modal-title"
+      hidden
+    >
+      <div class="modal-card modal-flowers">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="flowers-modal"
+          aria-label="Close flowers card"
+        >
+          ×
+        </button>
+        <p class="eyebrow">Gift 03</p>
+        <h3 id="flowers-modal-title" class="modal-title">Fresh Flowers Just for You</h3>
+
+        <div id="flower-reveal-stage" class="flower-reveal-stage">
+          <div class="flower-halo" aria-hidden="true"></div>
+          <div class="flower-petals-burst" aria-hidden="true">
+            <span>✿</span><span>❀</span><span>✦</span><span>♥</span><span>✿</span><span>❀</span>
+          </div>
+
+          <img
+            id="flower-sticker-img"
+            class="flower-sticker-img"
+            src=""
+            alt="A cute bouquet of flowers for Mom"
+            hidden
+          />
+
+          <!-- Charming illustrated fallback sticker if custom PNG isn't added yet -->
+          <div id="flower-fallback-sticker" class="flower-fallback-sticker">
+            <svg viewBox="0 0 220 220" width="210" height="210" fill="none" role="img" aria-label="Illustrated pastel bouquet">
+              <circle cx="110" cy="110" r="96" fill="#fff7f0" stroke="#f0d9d0" stroke-width="3" stroke-dasharray="6 6"/>
+              <!-- stems -->
+              <path d="M110 186 C106 146, 86 116, 68 88" stroke="#6f9c74" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 186 C110 144, 110 112, 110 68" stroke="#6f9c74" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 186 C114 146, 134 116, 154 90" stroke="#6f9c74" stroke-width="5" stroke-linecap="round"/>
+              <path d="M110 186 C96 154, 72 136, 56 122" stroke="#7fae84" stroke-width="4" stroke-linecap="round"/>
+              <path d="M110 186 C124 154, 148 136, 164 122" stroke="#7fae84" stroke-width="4" stroke-linecap="round"/>
+              <!-- leaves -->
+              <path d="M78 134 C56 130, 50 112, 72 112 C80 112, 82 122, 78 134 Z" fill="#bdd8bc" stroke="#6f9c74" stroke-width="2.5"/>
+              <path d="M142 136 C164 132, 170 114, 148 114 C140 114, 138 124, 142 136 Z" fill="#bdd8bc" stroke="#6f9c74" stroke-width="2.5"/>
+              <!-- center peony -->
+              <g transform="translate(110 66)">
+                <circle cx="-16" cy="-6" r="14" fill="#f7c6d0" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="16" cy="-6" r="14" fill="#f7c6d0" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="-10" cy="14" r="14" fill="#fad4dc" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="10" cy="14" r="14" fill="#fad4dc" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="0" cy="-16" r="14" fill="#fce4ea" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="15" fill="#fff0f4" stroke="#c96f85" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="8.5" fill="#f6d27a" stroke="#c99546" stroke-width="2"/>
+              </g>
+              <!-- left lavender daisy -->
+              <g transform="translate(66 86)">
+                <circle cx="-11" cy="-5" r="10" fill="#e5d5f7" stroke="#997ec2" stroke-width="2"/>
+                <circle cx="11" cy="-5" r="10" fill="#e5d5f7" stroke="#997ec2" stroke-width="2"/>
+                <circle cx="0" cy="-12" r="10" fill="#efe6fb" stroke="#997ec2" stroke-width="2"/>
+                <circle cx="-7" cy="9" r="10" fill="#efe6fb" stroke="#997ec2" stroke-width="2"/>
+                <circle cx="7" cy="9" r="10" fill="#efe6fb" stroke="#997ec2" stroke-width="2"/>
+                <circle cx="0" cy="0" r="7" fill="#f6d27a"/>
+              </g>
+              <!-- right buttercream daisy -->
+              <g transform="translate(154 88)">
+                <circle cx="-11" cy="-5" r="10" fill="#fde4b0" stroke="#c99546" stroke-width="2"/>
+                <circle cx="11" cy="-5" r="10" fill="#fde4b0" stroke="#c99546" stroke-width="2"/>
+                <circle cx="0" cy="-12" r="10" fill="#fff1d2" stroke="#c99546" stroke-width="2"/>
+                <circle cx="-7" cy="9" r="10" fill="#fff1d2" stroke="#c99546" stroke-width="2"/>
+                <circle cx="7" cy="9" r="10" fill="#fff1d2" stroke="#c99546" stroke-width="2"/>
+                <circle cx="0" cy="0" r="7" fill="#df8299"/>
+              </g>
+              <!-- kraft bouquet wrap -->
+              <path d="M62 126 L110 198 L158 126 C136 135, 84 135, 62 126 Z" fill="#f9ead4" stroke="#c2956e" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- bow -->
+              <path d="M110 162 C92 148, 82 162, 95 170 C100 173, 106 168, 110 162 Z" fill="#df8299" stroke="#b95c74" stroke-width="2"/>
+              <path d="M110 162 C128 148, 138 162, 125 170 C120 173, 114 168, 110 162 Z" fill="#df8299" stroke="#b95c74" stroke-width="2"/>
+              <path d="M106 166 L98 186 M114 166 L122 186" stroke="#b95c74" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="110" cy="162" r="5" fill="#f7c6d0" stroke="#b95c74" stroke-width="2"/>
+            </svg>
+            <p id="flower-missing-hint" class="flower-missing-hint"></p>
+          </div>
+        </div>
+
+        <p id="flowers-modal-caption" class="flowers-caption"></p>
+      </div>
+    </div>
+
+    <!-- Modal 4: Photo Lightbox -->
+    <div
+      id="photo-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="photo-modal-caption"
+      hidden
+    >
+      <div class="modal-card modal-photo">
+        <button
+          type="button"
+          class="modal-close-btn"
+          data-close-modal="photo-modal"
+          aria-label="Close photo view"
+        >
+          ×
+        </button>
+        <div id="photo-modal-stage" class="photo-modal-stage"></div>
+        <p id="photo-modal-caption" class="photo-modal-caption"></p>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
