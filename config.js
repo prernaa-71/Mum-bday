@@ -30,7 +30,7 @@ window.BIRTHDAY_CONFIG = {
   // 2. MOM'S NAME & TEXT (EDITABLE PLACEHOLDERS)
   // -------------------------------------------------------------------
   names: {
-    mom: "Mom", // e.g. "Mom", "Mumma", "Amma", "Mama"
+    mom: "MUMMYY", // e.g. "Mom", "Mumma", "Amma", "Mama"
     from: "With all my love, Mama", // Replace with your name
   },
 
