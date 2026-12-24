@@ -18,7 +18,7 @@ window.BIRTHDAY_CONFIG = {
   // -------------------------------------------------------------------
   birthday: {
     // Format: YYYY-MM-DD (example: "2027-01-15")
-    date: "2026-12-25",
+    date: "2026-12-24",
     // Format: HH:MM in 24-hour clock ("00:00" = midnight start of birthday)
     time: "00:00",
     // IANA time zone name, e.g. "Asia/Kolkata", "America/New_York",
@@ -166,19 +166,19 @@ window.BIRTHDAY_CONFIG = {
     tapToPlayLabel: "Tap to play music",
     playlist: [
       {
-        title: "Soft Morning Melody",
+        title: "Duniyaa",
         artist: "Track 1",
-        src: "assets/music/track-1.mp3",
+        src: "assets/music/track-1.mpeg",
       },
       {
-        title: "Warm Tea & Sunlight",
+        title: "Phool",
         artist: "Track 2",
-        src: "assets/music/track-2.mp3",
+        src: "assets/music/track-2.mpeg",
       },
       {
-        title: "Storybook Lullaby",
+        title: "Tu chahiyee",
         artist: "Track 3",
-        src: "assets/music/track-3.mp3",
+        src: "assets/music/track-3.mpeg",
       },
     ],
   },

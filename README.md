@@ -16,14 +16,14 @@ A warm, pastel, whimsical birthday storybook website built with plain HTML, CSS,
 
 | Asset | Folder & Default Filename | Where to Change in `config.js` |
 | --- | --- | --- |
-| **Photo 1** | `assets/photos/photo-1.jpg` | `photos[0].src` |
-| **Photo 2** | `assets/photos/photo-2.jpg` | `photos[1].src` |
-| **Photo 3** | `assets/photos/photo-3.jpg` | `photos[2].src` |
+| **Photo 1** | `assets/photos/photo-1.jpeg` | `photos[0].src` |
+| **Photo 2** | `assets/photos/photo-2.jpeg` | `photos[1].src` |
+| **Photo 3** | `assets/photos/photo-3.jpeg` | `photos[2].src` |
 | **Birthday Video** (Gift) | `assets/video/birthday-video.mp4` | `choices.gift.videoSrc` |
 | **Flower Sticker** (Flowers) | `assets/images/flower-sticker.png` | `choices.flowers.stickerSrc` |
-| **Music Track 1** | `assets/music/track-1.mp3` | `music.playlist[0].src` |
-| **Music Track 2** | `assets/music/track-2.mp3` | `music.playlist[1].src` |
-| **Music Track 3** | `assets/music/track-3.mp3` | `music.playlist[2].src` |
+| **Music Track 1** | `assets/music/track-1.mpeg` | `music.playlist[0].src` |
+| **Music Track 2** | `assets/music/track-2.mpeg` | `music.playlist[1].src` |
+| **Music Track 3** | `assets/music/track-3.mpeg` | `music.playlist[2].src` |
 
 You can add as many music tracks as you want in `music.playlist`, or remove entries you don't need. Missing assets gracefully show charming storybook fallback illustrations so the page works smoothly while you're still collecting files.
 
@@ -33,7 +33,7 @@ In `config.js`, update:
 
 ```js
 birthday: {
-  date: "2026-12-25",     // YYYY-MM-DD
+  date: "2026-12-24",     // YYYY-MM-DD
   time: "00:00",          // HH:MM (24-hour clock)
   timeZone: "Asia/Kolkata", // Any IANA time zone (e.g. "America/New_York", "Europe/London")
 }

@@ -163,6 +163,7 @@ a:focus-visible {
   from {
     transform: translate(0, 0) scale(1);
   }
+
   to {
     transform: translate(26px, 20px) scale(1.06);
   }
@@ -187,12 +188,15 @@ a:focus-visible {
     transform: translate3d(0, -10px, 0) rotate(0deg);
     opacity: 0;
   }
+
   12% {
     opacity: 0.65;
   }
+
   85% {
     opacity: 0.55;
   }
+
   100% {
     transform: translate3d(var(--drift-x, 30px), 108vh, 0) rotate(240deg);
     opacity: 0;
@@ -296,6 +300,7 @@ a:focus-visible {
   border-left-width: 2px;
   border-top-left-radius: 6px;
 }
+
 .corner-tr {
   top: 18px;
   right: 18px;
@@ -303,6 +308,7 @@ a:focus-visible {
   border-right-width: 2px;
   border-top-right-radius: 6px;
 }
+
 .corner-bl {
   bottom: 18px;
   left: 18px;
@@ -310,6 +316,7 @@ a:focus-visible {
   border-left-width: 2px;
   border-bottom-left-radius: 6px;
 }
+
 .corner-br {
   bottom: 18px;
   right: 18px;
@@ -479,9 +486,11 @@ a:focus-visible {
 .music-player .icon-pause {
   display: none;
 }
+
 .music-player.is-playing .icon-play {
   display: none;
 }
+
 .music-player.is-playing .icon-pause {
   display: block;
 }
@@ -541,9 +550,11 @@ a:focus-visible {
 .music-player.is-playing .music-eq span:nth-child(1) {
   animation: eqBounce 0.7s ease-in-out infinite alternate;
 }
+
 .music-player.is-playing .music-eq span:nth-child(2) {
   animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate;
 }
+
 .music-player.is-playing .music-eq span:nth-child(3) {
   animation: eqBounce 0.8s ease-in-out 0.3s infinite alternate;
 }
@@ -552,6 +563,7 @@ a:focus-visible {
   from {
     height: 3px;
   }
+
   to {
     height: 11px;
   }
@@ -567,9 +579,11 @@ a:focus-visible {
 .music-mute-btn .icon-vol-off {
   display: none;
 }
+
 .music-player.is-muted .music-mute-btn .icon-vol-on {
   display: none;
 }
+
 .music-player.is-muted .music-mute-btn .icon-vol-off {
   display: block;
 }
@@ -606,10 +620,13 @@ a:focus-visible {
 }
 
 @keyframes softPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
     box-shadow: 0 10px 22px -12px rgba(169, 71, 98, 0.45);
   }
+
   50% {
     transform: translateY(-2px);
     box-shadow: 0 14px 26px -10px rgba(169, 71, 98, 0.6);
@@ -677,10 +694,13 @@ a:focus-visible {
 }
 
 @keyframes dotGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.5;
     transform: scale(0.9);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.2);
@@ -739,6 +759,7 @@ a:focus-visible {
   0% {
     transform: translateY(-3px) scale(1.06);
   }
+
   100% {
     transform: translateY(0) scale(1);
   }
@@ -778,9 +799,12 @@ a:focus-visible {
 }
 
 @keyframes floatGentle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) rotate(-1.5deg);
   }
+
   50% {
     transform: translateY(-5px) rotate(1.5deg);
   }
@@ -903,9 +927,11 @@ a:focus-visible {
 .polaroid-card:nth-child(1) {
   transform: rotate(-2.2deg);
 }
+
 .polaroid-card:nth-child(2) {
   transform: rotate(1.1deg) translateY(-10px);
 }
+
 .polaroid-card:nth-child(3) {
   transform: rotate(2.4deg);
 }
@@ -1018,9 +1044,12 @@ a:focus-visible {
 }
 
 @keyframes bounceSoft {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(6px);
   }
@@ -1089,9 +1118,11 @@ a:focus-visible {
 .choice-gift:hover .gift-lid {
   transform: translateY(-7px) rotate(-3deg);
 }
+
 .choice-message:hover .envelope-letter {
   transform: translateY(-8px);
 }
+
 .choice-flowers:hover .flower-bloom {
   transform: scale(1.06) rotate(2deg);
 }
@@ -1206,6 +1237,7 @@ a:focus-visible {
 .cake-half-left {
   transform-origin: bottom right;
 }
+
 .cake-half-right {
   transform-origin: bottom left;
 }
@@ -1219,10 +1251,12 @@ a:focus-visible {
 .flame-1 {
   transform-origin: 118px 44px;
 }
+
 .flame-2 {
   transform-origin: 182px 44px;
   animation-delay: 0.28s;
 }
+
 .flame-center {
   transform-origin: 150px 38px;
   animation-delay: 0.14s;
@@ -1242,6 +1276,7 @@ a:focus-visible {
   0% {
     transform: scale(1, 1) rotate(-2deg);
   }
+
   100% {
     transform: scale(1.06, 0.92) rotate(2deg);
   }
@@ -1295,18 +1330,22 @@ a:focus-visible {
 .cake-wrapper.is-cut .cake-half-left {
   transform: translateX(-28px) rotate(-7deg);
 }
+
 .cake-wrapper.is-cut .cake-half-right {
   transform: translateX(28px) rotate(7deg);
 }
+
 .cake-wrapper.is-cut .candle-flame {
   opacity: 0;
   transform: scale(0.2);
   animation: none;
 }
+
 .cake-wrapper.is-cut .candle-smoke {
   opacity: 0.75;
   transform: translateY(-10px);
 }
+
 .cake-wrapper.is-cut .cake-slice-line {
   animation: sliceSweep 0.65s ease-out forwards;
 }
@@ -1316,10 +1355,12 @@ a:focus-visible {
     height: 0;
     opacity: 1;
   }
+
   55% {
     height: 92%;
     opacity: 1;
   }
+
   100% {
     height: 92%;
     opacity: 0;
@@ -1329,38 +1370,81 @@ a:focus-visible {
 .cake-wrapper.is-cut .cake-burst-icons span:nth-child(1) {
   animation: burstOut1 1.1s ease-out 0.15s forwards;
 }
+
 .cake-wrapper.is-cut .cake-burst-icons span:nth-child(2) {
   animation: burstOut2 1.05s ease-out 0.2s forwards;
 }
+
 .cake-wrapper.is-cut .cake-burst-icons span:nth-child(3) {
   animation: burstOut3 1.15s ease-out 0.12s forwards;
 }
+
 .cake-wrapper.is-cut .cake-burst-icons span:nth-child(4) {
   animation: burstOut4 1.05s ease-out 0.22s forwards;
 }
+
 .cake-wrapper.is-cut .cake-burst-icons span:nth-child(5) {
   animation: burstOut5 1.1s ease-out 0.18s forwards;
 }
 
 @keyframes burstOut1 {
-  0% { opacity: 1; transform: translate(-8px, 10px) scale(0.6); }
-  100% { opacity: 0; transform: translate(-82px, -58px) scale(1.25); }
+  0% {
+    opacity: 1;
+    transform: translate(-8px, 10px) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-82px, -58px) scale(1.25);
+  }
 }
+
 @keyframes burstOut2 {
-  0% { opacity: 1; transform: translate(-4px, 0) scale(0.6); }
-  100% { opacity: 0; transform: translate(-44px, -90px) scale(1.15); }
+  0% {
+    opacity: 1;
+    transform: translate(-4px, 0) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-44px, -90px) scale(1.15);
+  }
 }
+
 @keyframes burstOut3 {
-  0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
-  100% { opacity: 0; transform: translate(0, -104px) scale(1.3); }
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, -104px) scale(1.3);
+  }
 }
+
 @keyframes burstOut4 {
-  0% { opacity: 1; transform: translate(4px, 0) scale(0.6); }
-  100% { opacity: 0; transform: translate(46px, -88px) scale(1.15); }
+  0% {
+    opacity: 1;
+    transform: translate(4px, 0) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(46px, -88px) scale(1.15);
+  }
 }
+
 @keyframes burstOut5 {
-  0% { opacity: 1; transform: translate(8px, 10px) scale(0.6); }
-  100% { opacity: 0; transform: translate(86px, -54px) scale(1.25); }
+  0% {
+    opacity: 1;
+    transform: translate(8px, 10px) scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(86px, -54px) scale(1.25);
+  }
 }
 
 .cake-prompt {
@@ -1449,8 +1533,13 @@ a:focus-visible {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes popGentle {
@@ -1458,6 +1547,7 @@ a:focus-visible {
     opacity: 0;
     transform: translateY(16px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1529,7 +1619,7 @@ a:focus-visible {
 
 .gift-video {
   width: 100%;
-  height: 100%;
+  max-height: 70vh;
   display: block;
   object-fit: contain;
   background: #22161b;
@@ -1595,12 +1685,10 @@ a:focus-visible {
   padding: 32px clamp(20px, 4vw, 34px) 28px;
   border-radius: 16px;
   background:
-    repeating-linear-gradient(
-      to bottom,
+    repeating-linear-gradient(to bottom,
       #fffdf8 0px,
       #fffdf8 31px,
-      rgba(227, 178, 190, 0.34) 32px
-    );
+      rgba(227, 178, 190, 0.34) 32px);
   border: 1.5px solid #ead6cb;
   box-shadow: 0 12px 26px -18px rgba(96, 54, 68, 0.25);
 }
@@ -1651,8 +1739,16 @@ a:focus-visible {
 }
 
 @keyframes blinkCursor {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .paper-closing-block {
@@ -1712,8 +1808,15 @@ a:focus-visible {
 }
 
 @keyframes haloBloom {
-  0% { opacity: 0; transform: scale(0.45); }
-  100% { opacity: 1; transform: scale(1.18); }
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
 }
 
 .flower-sticker-img,
@@ -1738,10 +1841,12 @@ a:focus-visible {
     opacity: 0;
     transform: scale(0.35) rotate(-14deg) translateY(20px);
   }
+
   65% {
     opacity: 1;
     transform: scale(1.06) rotate(4deg) translateY(-4px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) rotate(0deg) translateY(0);
@@ -1770,33 +1875,54 @@ a:focus-visible {
 
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(1) {
   animation: petalPop 1s ease-out 0.1s forwards;
-  --px: -108px; --py: -68px;
+  --px: -108px;
+  --py: -68px;
 }
+
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(2) {
   animation: petalPop 1.05s ease-out 0.15s forwards;
-  --px: 108px; --py: -72px;
+  --px: 108px;
+  --py: -72px;
 }
+
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(3) {
   animation: petalPop 0.95s ease-out 0.2s forwards;
-  --px: -116px; --py: 26px;
+  --px: -116px;
+  --py: 26px;
 }
+
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(4) {
   animation: petalPop 1s ease-out 0.18s forwards;
-  --px: 112px; --py: 32px;
+  --px: 112px;
+  --py: 32px;
 }
+
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(5) {
   animation: petalPop 1.1s ease-out 0.12s forwards;
-  --px: -48px; --py: -104px;
+  --px: -48px;
+  --py: -104px;
 }
+
 .flower-reveal-stage.is-blooming .flower-petals-burst span:nth-child(6) {
   animation: petalPop 1.08s ease-out 0.22s forwards;
-  --px: 52px; --py: -102px;
+  --px: 52px;
+  --py: -102px;
 }
 
 @keyframes petalPop {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-  30% { opacity: 1; }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(1.2) rotate(45deg); }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(1.2) rotate(45deg);
+  }
 }
 
 .flower-missing-hint {
@@ -1931,6 +2057,7 @@ a:focus-visible {
   .cake-wrapper.is-cut .cake-half-left {
     transform: translateX(-18px) rotate(-6deg);
   }
+
   .cake-wrapper.is-cut .cake-half-right {
     transform: translateX(18px) rotate(6deg);
   }
