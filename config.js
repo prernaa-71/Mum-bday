@@ -18,9 +18,9 @@ window.BIRTHDAY_CONFIG = {
   // -------------------------------------------------------------------
   birthday: {
     // Format: YYYY-MM-DD (example: "2027-01-15")
-    date: "2026-12-24",
+    date: "2026-12-25",
     // Format: HH:MM in 24-hour clock ("00:00" = midnight start of birthday)
-    time: "22:20",
+    time: "00:00",
     // IANA time zone name, e.g. "Asia/Kolkata", "America/New_York",
     // "Europe/London", "America/Los_Angeles", "Australia/Sydney"
     timeZone: "Asia/Kolkata",
